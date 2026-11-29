@@ -25,9 +25,10 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    packaging {
+      packaging {
         jniLibs {
             excludes.add("META-INF/*")
+            pickFirsts.add("**/libbass.so")
         }
         resources {
             excludes.add("META-INF/*")
