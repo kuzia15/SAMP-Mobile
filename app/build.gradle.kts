@@ -5,12 +5,21 @@ plugins {
 }
 
 android {
+    packaging {
+        jniLibs {
+            pickFirsts += listOf(
+                "lib/**/libc++_shared.so",
+                "lib/**/libshadowhook.so"
+            )
+        }
+    }
+
     compileSdk = 36
 
     namespace = "com.gta.game"
 
     defaultConfig {
-        applicationId = "com.aresana.samp.v03dl"
+        applicationId = "com.aresana.samp.v037"
         minSdk = 28
         targetSdk = 36
         versionCode = 1
