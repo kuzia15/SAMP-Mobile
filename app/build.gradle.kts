@@ -9,7 +9,12 @@ android {
         jniLibs {
             pickFirsts += listOf(
                 "lib/**/libc++_shared.so",
+                "lib/**/libbass.so",
                 "lib/**/libshadowhook.so"
+            )
+            excludes += listOf(
+                "lib/**/libbass.so",
+                "lib/**/libbass_ssl.so"
             )
         }
     }
