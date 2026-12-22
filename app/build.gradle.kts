@@ -1,7 +1,5 @@
 plugins {
     id("com.android.application")
-    id("com.google.gms.google-services")
-    id("com.google.firebase.crashlytics")
 }
 
 android {
@@ -9,7 +7,12 @@ android {
         jniLibs {
             pickFirsts += listOf(
                 "lib/**/libc++_shared.so",
+                "lib/**/libbass.so",
                 "lib/**/libshadowhook.so"
+            )
+            excludes += listOf(
+                "lib/**/libbass.so",
+                "lib/**/libbass_ssl.so"
             )
         }
     }
@@ -72,11 +75,6 @@ android {
             }
         }
         release {
-            firebaseCrashlytics {
-                nativeSymbolUploadEnabled = true
-                strippedNativeLibsDir = "build/intermediates/stripped_native_libs/release/out/lib"
-                unstrippedNativeLibsDir = "build/intermediates/merged_native_libs/release/out/lib"
-            }
 
             ndk {
                 debugSymbolLevel = "FULL"
@@ -121,11 +119,11 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     implementation("com.android.volley:volley:1.2.1")
     implementation("com.intuit.sdp:sdp-android:1.1.0")
-    implementation("com.google.firebase:firebase-analytics")
+    // implementation("com.google.firebase:firebase-analytics")
     //implementation("com.google.firebase:firebase-crashlytics-ndk")
-    implementation(platform("com.google.firebase:firebase-bom:34.13.0"))
-    implementation("com.google.firebase:firebase-messaging")
-    implementation("com.google.firebase:firebase-config")
+    // implementation(platform("com.google.firebase:firebase-bom:34.13.0"))
+    // implementation("com.google.firebase:firebase-messaging")
+    // implementation("com.google.firebase:firebase-config")
     implementation("androidx.datastore:datastore-preferences:1.0.0")
     implementation("androidx.datastore:datastore-core:1.0.0")
     implementation("org.ini4j:ini4j:0.5.4")
