@@ -5,6 +5,15 @@ plugins {
 }
 
 android {
+    packaging {
+        jniLibs {
+            pickFirsts += listOf(
+                "lib/**/libc++_shared.so",
+                "lib/**/libshadowhook.so"
+            )
+        }
+    }
+
     compileSdk = 36
 
     namespace = "com.gta.game"
