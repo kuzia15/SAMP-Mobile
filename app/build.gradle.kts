@@ -22,7 +22,7 @@ android {
     namespace = "com.gta.game"
 
     defaultConfig {
-        applicationId = "com.aresana.samp.v037"
+        applicationId = "com.aresana.samp.v03dl"
         minSdk = 28
         targetSdk = 36
         versionCode = 1
